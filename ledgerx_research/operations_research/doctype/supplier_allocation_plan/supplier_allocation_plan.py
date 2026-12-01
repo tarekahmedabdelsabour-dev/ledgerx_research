@@ -34,7 +34,7 @@ class SupplierAllocationPlan(PlanDocument):
 			self.finish(res, _("Supplier allocation"), lines)
 		return self.run_and_save(run)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
 		self.require_usable()
 		names = data.make_purchase_orders(self)

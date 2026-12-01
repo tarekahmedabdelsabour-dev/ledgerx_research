@@ -48,7 +48,7 @@ class ProductMixPlan(PlanDocument):
 			self.finish(res, _("Product mix"), lines)
 		return self.run_and_save(run)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
 		self.require_usable()
 		name = data.make_production_plan(self)

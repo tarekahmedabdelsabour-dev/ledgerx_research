@@ -50,7 +50,7 @@ class ReorderPlan(PlanDocument):
 				_("Policy: order a whole economic quantity whenever stock on hand plus on order falls to the reorder point.")])
 		return self.run_and_save(run)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
 		self.require_usable()
 		name = data.make_material_request(self, self.warehouse)

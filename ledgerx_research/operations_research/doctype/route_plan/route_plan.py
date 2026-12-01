@@ -55,7 +55,7 @@ class RoutePlan(PlanDocument):
 			self.finish(res, _("Routes"), lines)
 		return self.run_and_save(run)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
 		self.require_usable()
 		if not self.vehicles:

@@ -7,7 +7,7 @@ from ledgerx_research.plan_base import PlanDocument
 
 
 class MakeorBuyAnalysis(PlanDocument):
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		if not self.item_code:
 			frappe.throw(_("Choose the item first."))
@@ -19,7 +19,7 @@ class MakeorBuyAnalysis(PlanDocument):
 		self.save()
 		return 1
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_make_or_buy(self.annual_volume, self.make_fixed, self.make_variable, self.buy_fixed, self.buy_price)

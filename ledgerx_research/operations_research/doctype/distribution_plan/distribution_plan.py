@@ -8,7 +8,7 @@ from ledgerx_research.plan_base import PlanDocument
 class DistributionPlan(PlanDocument):
 	RESULT_TABLES = ("flows",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		if not self.item_code:
 			frappe.throw(_("Choose the item first."))
@@ -22,7 +22,7 @@ class DistributionPlan(PlanDocument):
 		self.save()
 		return len(s)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			if not self.sources or not self.destinations:
@@ -40,6 +40,7 @@ class DistributionPlan(PlanDocument):
 
 	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
+		self.check_permission("write")
 		self.require_usable()
 		name = data.make_stock_entry(self)
 		self.db_set("stock_entry", name)

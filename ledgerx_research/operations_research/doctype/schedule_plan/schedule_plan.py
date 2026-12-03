@@ -8,7 +8,7 @@ from ledgerx_research.plan_base import PlanDocument
 class SchedulePlan(PlanDocument):
 	RESULT_TABLES = ("rows",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		ops, warnings = data.load_schedule(self.company)
 		self.flags.solving = True
@@ -19,7 +19,7 @@ class SchedulePlan(PlanDocument):
 		self.save()
 		return len(ops)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			if not self.operations:

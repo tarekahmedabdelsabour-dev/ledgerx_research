@@ -9,7 +9,7 @@ from ledgerx_research.plan_base import PlanDocument
 class BreakEvenAnalysis(PlanDocument):
 	RESULT_TABLES = ("sensitivity",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		if not (self.from_date and self.to_date):
 			frappe.throw(_("Choose the history period."))
@@ -29,7 +29,7 @@ class BreakEvenAnalysis(PlanDocument):
 		self.save()
 		return len(products)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_breakeven([{"item_code": p.item_code, "price": p.price, "variable_cost": p.variable_cost, "qty": p.qty} for p in self.products],

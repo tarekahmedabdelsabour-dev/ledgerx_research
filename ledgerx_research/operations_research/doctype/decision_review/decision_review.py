@@ -9,7 +9,7 @@ from ledgerx_research.plan_base import PlanDocument
 class DecisionReview(PlanDocument):
 	RESULT_TABLES = ("rows",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		rows, warnings = data.load_review(self.company, self.plan_type, self.from_date, self.to_date)
 		self.flags.solving = True
@@ -19,7 +19,7 @@ class DecisionReview(PlanDocument):
 		self.save()
 		return len(rows)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_review([{"plan": r.plan, "item": r.item_code, "expected": r.expected, "actual": r.actual} for r in self.rows])

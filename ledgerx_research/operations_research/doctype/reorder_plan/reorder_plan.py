@@ -7,7 +7,7 @@ from ledgerx_research.plan_base import PlanDocument
 
 
 class ReorderPlan(PlanDocument):
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		items, warnings = data.load_reorder(self.company, self.warehouse, int(self.lookback_days or 365), int(self.default_lead_days or 7), bool(self.include_crm), int(self.crm_horizon_days or 90))
 		self.flags.solving = True
@@ -28,7 +28,7 @@ class ReorderPlan(PlanDocument):
 		items, _w = data.load_reorder(self.company, self.warehouse, int(self.lookback_days or 365), int(self.default_lead_days or 7), bool(self.include_crm), int(self.crm_horizon_days or 90))
 		return {i["item_code"]: i["monthly"] for i in items}
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			if not self.items:
@@ -52,6 +52,7 @@ class ReorderPlan(PlanDocument):
 
 	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
+		self.check_permission("write")
 		self.require_usable()
 		name = data.make_material_request(self, self.warehouse)
 		self.db_set("material_request", name)

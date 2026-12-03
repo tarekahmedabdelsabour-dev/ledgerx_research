@@ -8,7 +8,7 @@ from ledgerx_research.plan_base import PlanDocument
 class SupplierAllocationPlan(PlanDocument):
 	RESULT_TABLES = ("results",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		needs, offers, warnings = data.load_allocation(self.company)
 		self.flags.solving = True
@@ -20,7 +20,7 @@ class SupplierAllocationPlan(PlanDocument):
 		self.save()
 		return len(needs)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			if not self.needs or not self.offers:
@@ -36,6 +36,7 @@ class SupplierAllocationPlan(PlanDocument):
 
 	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
+		self.check_permission("write")
 		self.require_usable()
 		names = data.make_purchase_orders(self)
 		self.db_set("purchase_orders", ", ".join(names))

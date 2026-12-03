@@ -7,7 +7,7 @@ from ledgerx_research.plan_base import PlanDocument
 
 
 class InvestmentAnalysis(PlanDocument):
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_investment([{"year": c.year, "amount": c.amount} for c in self.cash_flows], self.discount_rate_pct, self.risk_sd_pct)

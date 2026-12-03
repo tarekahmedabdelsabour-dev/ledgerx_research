@@ -10,7 +10,7 @@ class ProfitabilityAnalysis(PlanDocument):
 	RESULT_TABLES = ("rows",)
 	IGNORE_INPUTS = ("slow_days", "dead_days")
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		rows, warnings = data.load_profitability(self.company, self.from_date, self.to_date, self.group_by)
 		self.flags.solving = True
@@ -20,7 +20,7 @@ class ProfitabilityAnalysis(PlanDocument):
 		self.save()
 		return len(rows)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_profitability([{"name": r.group_name, "revenue": r.revenue, "cost": r.cost, "qty": r.qty} for r in self.rows])
@@ -33,7 +33,7 @@ class ProfitabilityAnalysis(PlanDocument):
 			self.finish(res, _("Profitability"), [_("Total margin {0} on revenue {1}").format(f"{res['total_margin']:,.2f}", f"{res['total_revenue']:,.2f}")])
 		return self.run_and_save(run)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def check_stock(self):
 		rows = data.load_stock_health(self.company)
 		res = bridge_decisions.run_stock_health(rows, self.slow_days, self.dead_days)

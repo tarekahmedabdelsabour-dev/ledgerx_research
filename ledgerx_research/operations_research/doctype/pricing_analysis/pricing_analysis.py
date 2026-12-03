@@ -7,7 +7,7 @@ from ledgerx_research.plan_base import PlanDocument
 
 
 class PricingAnalysis(PlanDocument):
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		from ledgerx_research.engine import profit as pf
 		d, warnings = data.load_pricing(self.company, self.item_code)
@@ -24,7 +24,7 @@ class PricingAnalysis(PlanDocument):
 		self.save()
 		return 1
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			model = "linear" if self.model == "Linear demand" else "constant"

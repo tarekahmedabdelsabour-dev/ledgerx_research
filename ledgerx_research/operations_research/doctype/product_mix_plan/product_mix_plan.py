@@ -12,7 +12,7 @@ class ProductMixPlan(PlanDocument):
 	RESULT_TABLES = ()
 	IGNORE_INPUTS = ("scenarios", "risk_sd_pct", "risk_draws")
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		products, resources, warnings = data.load_mix(self.company, int(self.planning_days or 30), bool(self.cap_by_orders), bool(self.include_crm))
 		self.flags.solving = True
@@ -23,7 +23,7 @@ class ProductMixPlan(PlanDocument):
 		self.save()
 		return len(products)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			rows = [{"item_code": p.item_code, "price": p.price, "unit_cost": p.unit_cost, "min_qty": p.min_qty, "max_qty": p.max_qty, "usage": bridge.loads(p.usage_json)} for p in self.products]
@@ -50,6 +50,7 @@ class ProductMixPlan(PlanDocument):
 
 	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
+		self.check_permission("write")
 		self.require_usable()
 		name = data.make_production_plan(self)
 		self.db_set("production_plan", name)
@@ -63,7 +64,7 @@ class ProductMixPlan(PlanDocument):
 		if self.status not in ("Solved", "Needs Attention") or not self.verified:
 			frappe.throw(_("Solve the plan first."))
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def what_if(self):
 		"""Re-solves the model for every scenario and finds how far each bottleneck and margin can move before the plan changes."""
 		self._need_solved()
@@ -85,7 +86,7 @@ class ProductMixPlan(PlanDocument):
 		self.save()
 		return out["status"]
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def simulate_risk(self):
 		self._need_solved()
 		prods, res = self._rows()

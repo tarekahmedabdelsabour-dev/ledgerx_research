@@ -7,7 +7,7 @@ from ledgerx_research.plan_base import PlanDocument
 
 
 class LeaseorBuyAnalysis(PlanDocument):
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		if not self.asset_ref:
 			frappe.throw(_("Choose the existing asset first."))
@@ -22,7 +22,7 @@ class LeaseorBuyAnalysis(PlanDocument):
 		self.save()
 		return 1
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			res = bridge_decisions.run_lease_or_buy(self.price, self.residual, self.life_years, self.rate_pct, self.yearly_cost_own, self.lease_payment, self.lease_years, self.lease_cost_extra)

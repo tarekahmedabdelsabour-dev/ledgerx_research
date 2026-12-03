@@ -9,7 +9,7 @@ from ledgerx_research.plan_base import PlanDocument
 class RoutePlan(PlanDocument):
 	RESULT_TABLES = ("legs",)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_data(self):
 		stops, warnings = data.load_routes(self.company, self.load_basis)
 		self.flags.solving = True
@@ -20,7 +20,7 @@ class RoutePlan(PlanDocument):
 		self.save()
 		return len(stops)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def load_vehicles(self):
 		vehicles, warnings = data.load_fleet(self.company)
 		self.flags.solving = True
@@ -30,7 +30,7 @@ class RoutePlan(PlanDocument):
 		self.save()
 		return len(vehicles)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def solve(self):
 		def run():
 			if not self.stops:
@@ -57,6 +57,7 @@ class RoutePlan(PlanDocument):
 
 	@frappe.whitelist(methods=["POST"])
 	def create_draft(self):
+		self.check_permission("write")
 		self.require_usable()
 		if not self.vehicles:
 			frappe.throw(_("List the vehicles first: a trip needs a vehicle."))

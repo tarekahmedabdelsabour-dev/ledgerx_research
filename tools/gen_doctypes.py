@@ -625,7 +625,7 @@ def build():
 			fh.write("\n")
 		py = os.path.join(folder, slug + ".py")
 		if not os.path.exists(py):
-			cls = "".join(w.capitalize() for w in re.split(r"[^A-Za-z0-9]+", name))
+			cls = name.replace(" ", "").replace("-", "")  # Frappe looks the class up by exactly this
 			with open(py, "w") as fh:
 				fh.write(f"from frappe.model.document import Document\n\n\nclass {cls}(Document):\n\tpass\n")
 

@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class BeFixedCost(Document):
+class BEFixedCost(Document):
 	pass

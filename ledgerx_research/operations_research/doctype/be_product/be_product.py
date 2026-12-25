@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class BeProduct(Document):
+class BEProduct(Document):
 	pass

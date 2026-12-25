@@ -1,5 +1,5 @@
 from frappe.model.document import Document
 
 
-class BeSensitivity(Document):
+class BESensitivity(Document):
 	pass
